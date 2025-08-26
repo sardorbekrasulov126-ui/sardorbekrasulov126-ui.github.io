@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAMKOR - Mahsulotlar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #E10000, #B30000);
+            color: #333;
+            min-height: 100vh;
+        }
+        
+        .header {
+            background: white;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .logo-small {
+            position: absolute;
+            left: 20px;
+            top: 20px;
+        }
+        
+        .logo-image-header {
+            height: 40px;
+            width: auto;
+        }
+        
+        .welcome-text {
+            margin: 70px 0 25px;
+            color: #E10000;
+            font-size: 24px;
+            max-width: 900px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.6;
+            font-weight: bold;
+        }
+        
+        .catalog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            padding: 40px 30px;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+        
+        .category {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .category:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .category h3 {
+            color: #E10000;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .footer {
+            background: #4D4D4D;
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            margin-top: 60px;
+        }
+        
+        .contact-info {
+            margin: 20px 0;
+            line-height: 2;
+            font-size: 18px;
+        }
+        
+        .contact-info p {
+            margin: 10px 0;
+        }
+        
+        .social-links {
+            margin: 25px 0;
+        }
+        
+        .social-links a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 18px;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: #E10000;
+            text-decoration: underline;
+        }
+        
+        .copyright {
+            margin-top: 25px;
+            opacity: 0.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo-small">
+            <img src="1-01.png" alt="HAMKOR Logo" class="logo-image-header">
+        </div>
+        
+        <div class="welcome-text">
+            Hamkor savdo markazi saytiga xush kelibsiz! Bizda barcha turdagi mahsulotlarni arzon narxlarda faqat birgina passport evaziga hech qanday oldindan to'lovlarsiz harid qilishingiz mumkin!
+        </div>
+    </div>
+    
+    <div class="catalog">
+        <div class="category">
+            <h3>1. Telefonlar</h3>
+        </div>
+        <div class="category">
+            <h3>2. Televizorlar</h3>
+        </div>
+        <div class="category">
+            <h3>3. Kir yuvish mashinalari</h3>
+        </div>
+        <div class="category">
+            <h3>4. Konditsionerlar</h3>
+        </div>
+        <div class="category">
+            <h3>5. Muzlatgichlar</h3>
+        </div>
+        <div class="category">
+            <h3>6. Mebellar</h3>
+        </div>
+        <div class="category">
+            <h3>7. Uy-ro'zg'or buyumlari</h3>
+        </div>
+        <div class="category">
+            <h3>8. Qurilish mollari</h3>
+        </div>
+        <div class="category">
+            <h3>9. Skuterlar</h3>
+        </div>
+        <div class="category">
+            <h3>10. Avtojihozlar</h3>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <div class="contact-info">
+            <p>📞 Aloqa: +99894 007 28 68</p>
+            <p>📱 Instagram: @inhamkor_</p>
+            <p>✈️ Telegram: @hamkor_nasiya_savdo</p>
+            <p>📍 Manzil: Farg'ona viloyati Dang'ara tumani Istiqlol ko'chasi 9a-uy</p>
+        </div>
+        
+        <div class="social-links">
+            <a href="https://instagram.com/inhamkor_" target="_blank">Instagram</a> | 
+            <a href="https://t.me/hamkor_nasiya_savdo" target="_blank">Telegram</a> | 
+            <a href="#">Facebook</a>
+        </div>
+        
+        <p class="copyright">© 2023 HAMKOR Savdo Markazi. Barcha huquqlar himoyalangan.</p>
+    </div>
+</body>
+</html>

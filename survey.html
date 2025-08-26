@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAMKOR - Biz Haqimizda</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: #E10000;
+            color: white;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .logo-small {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: white;
+            padding: 10px 15px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+        }
+        
+        .logo-image-small {
+            height: 30px;
+            width: auto;
+        }
+        
+        .survey-container {
+            max-width: 600px;
+            margin: 100px auto 50px;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 28px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .survey-option {
+            background: white;
+            color: #E10000;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 12px;
+            cursor: pointer;
+            text-align: center;
+            transition: all 0.3s;
+            font-weight: bold;
+            font-size: 18px;
+        }
+        
+        .survey-option:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .survey-option.selected {
+            background: #4D4D4D;
+            color: white;
+            transform: translateY(-3px);
+        }
+        
+        .submit-btn {
+            background: white;
+            color: #E10000;
+            border: none;
+            padding: 18px 50px;
+            font-size: 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 40px;
+            display: block;
+            width: 100%;
+            transition: all 0.3s;
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            transform: scale(1.03);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .submit-btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-small">
+        <img src="1-01.png" alt="HAMKOR Logo" class="logo-image-small">
+    </div>
+    
+    <div class="survey-container">
+        <h2>BIZ HAQIMIZDA QAYERDAN ESHITDINGIZ?</h2>
+        
+        <div class="survey-option" onclick="selectOption(this, 'instagram')">Instagramdan</div>
+        <div class="survey-option" onclick="selectOption(this, 'telegram')">Telegramdan</div>
+        <div class="survey-option" onclick="selectOption(this, 'friend')">Tanishimdan</div>
+        <div class="survey-option" onclick="selectOption(this, 'regular')">Doimiy mijozman</div>
+        
+        <button class="submit-btn" id="submitBtn" onclick="goToMainPage()" disabled>DAVOM ETISH</button>
+    </div>
+
+    <script>
+        let selectedOption = null;
+        
+        function selectOption(element, optionType) {
+            document.querySelectorAll('.survey-option').forEach(opt => {
+                opt.classList.remove('selected');
+            });
+            
+            element.classList.add('selected');
+            selectedOption = optionType;
+            document.getElementById('submitBtn').disabled = false;
+        }
+        
+        function goToMainPage() {
+            if (selectedOption) {
+                saveSurveyResult(selectedOption);
+                window.location.href = "main.html";
+            }
+        }
+        
+        function saveSurveyResult(option) {
+            const results = JSON.parse(localStorage.getItem('surveyResults') || '{}');
+            results[option] = (results[option] || 0) + 1;
+            localStorage.setItem('surveyResults', JSON.stringify(results));
+            console.log('Saqlangan natijalar:', results);
+        }
+    </script>
+</body>
+</html>

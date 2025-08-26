@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAMKOR - Admin Panel</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .result { margin: 10px 0; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>So'rovnoma Natijalari</h1>
+    <div id="results"></div>
+
+    <script>
+        function showResults() {
+            const results = JSON.parse(localStorage.getItem('surveyResults') || '{}');
+            const total = Object.values(results).reduce((sum, count) => sum + count, 0);
+            
+            let html = '';
+            for (const [option, count] of Object.entries(results)) {
+                const percentage = total > 0 ? ((count / total) * 100).toFixed(1) : 0;
+                html += `<div class="result">${option}: ${count} ta (${percentage}%)</div>`;
+            }
+            
+            document.getElementById('results').innerHTML = html || 'Hali ma\'lumot yo\'q';
+        }
+        
+        showResults();
+    </script>
+</body>
+</html>

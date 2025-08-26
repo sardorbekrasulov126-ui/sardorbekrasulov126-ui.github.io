@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HAMKOR - Maishiy Texnika va Mebellar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat&display=swap" rel="stylesheet">
+    <style>
+        /* ASOSIY STILLAR */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        body {
+            background-color: #E10000; /* Qizil fon */
+            color: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .logo-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .logo-image {
+            max-width: 250px;
+            height: auto;
+        }
+        
+        .slogan {
+            color: #E10000;
+            margin-top: 15px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .welcome-text {
+            font-size: 36px;
+            margin: 30px 0;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .login-btn {
+            background: white;
+            color: #E10000;
+            border: none;
+            padding: 18px 50px;
+            font-size: 22px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        .login-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body>
+    <div class="logo-container">
+        <img src="1-01.png" alt="HAMKOR Logo" class="logo-image">
+        <div class="slogan">maishiy texnika va mebellar</div>
+    </div>
+    
+    <div class="welcome-text">XUSH KELIBSIZ</div>
+    <button class="login-btn" onclick="showSurvey()">KIRISH</button>
+
+    <script>
+        function showSurvey() {
+            window.location.href = "survey.html";
+        }
+    </script>
+</body>
+</html>
